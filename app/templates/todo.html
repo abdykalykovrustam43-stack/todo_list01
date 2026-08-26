@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Tasks</title>
+
+</head>
+
+<style>
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f4f5f9;
+        color: #222;
+    }
+
+    .container {
+        width: 90%;
+        max-width: 1000px;
+        margin: 40px auto;
+    }
+
+    /* HEADER */
+
+    .header {
+        background: white;
+        padding: 20px 25px;
+        border-radius: 12px;
+
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        margin-bottom: 25px;
+    }
+
+    .logo {
+        font-size: 22px;
+        font-weight: bold;
+        color: #6366f1;
+    }
+
+    .user-button {
+        text-decoration: none;
+        color: #333;
+
+        background: #f1f2f7;
+
+        padding: 10px 16px;
+
+        border-radius: 8px;
+    }
+
+
+    /* TITLE */
+
+    .title-section {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        margin-bottom: 20px;
+    }
+
+    .title-section h1 {
+        margin: 0;
+        font-size: 28px;
+    }
+
+    .title-section p {
+        color: #777;
+        margin-top: 7px;
+    }
+
+
+    /* BUTTON */
+
+    .button {
+        background: #6366f1;
+        color: white;
+
+        border: none;
+
+        padding: 12px 18px;
+
+        border-radius: 8px;
+
+        cursor: pointer;
+
+        font-size: 14px;
+    }
+
+    .button:hover {
+        background: #4f46e5;
+    }
+
+
+    /* SEARCH */
+
+    .search-box {
+        background: white;
+
+        padding: 20px;
+
+        border-radius: 12px;
+
+        margin-bottom: 20px;
+    }
+
+    .search-box input {
+        width: 100%;
+
+        padding: 12px;
+
+        border: 1px solid #ddd;
+
+        border-radius: 8px;
+
+        font-size: 14px;
+    }
+
+
+    /* TASK */
+
+    .task {
+        background: white;
+
+        padding: 20px;
+
+        border-radius: 12px;
+
+        margin-bottom: 12px;
+
+        display: flex;
+
+        justify-content: space-between;
+
+        align-items: center;
+    }
+
+    .task-title {
+        margin: 0 0 8px;
+
+        font-size: 18px;
+    }
+
+    .task-description {
+        color: #777;
+
+        margin: 5px 0 12px;
+    }
+
+    .task-info {
+        display: flex;
+
+        gap: 15px;
+
+        font-size: 13px;
+
+        color: #777;
+    }
+
+
+    /* PRIORITY */
+
+    .priority {
+        font-weight: bold;
+    }
+
+    .low {
+        color: #16a34a;
+    }
+
+    .medium {
+        color: #d97706;
+    }
+
+    .high {
+        color: #dc2626;
+    }
+
+
+    /* ACTIONS */
+
+    .actions {
+        display: flex;
+
+        gap: 8px;
+    }
+
+    .edit {
+        background: #eef2ff;
+
+        color: #4f46e5;
+
+        padding: 9px 13px;
+
+        border-radius: 7px;
+
+        text-decoration: none;
+    }
+
+    .delete {
+        background: #fee2e2;
+
+        color: #dc2626;
+
+        padding: 9px 13px;
+
+        border-radius: 7px;
+
+        text-decoration: none;
+    }
+
+
+    /* FORM */
+
+    .form-card {
+        background: white;
+
+        padding: 30px;
+
+        border-radius: 12px;
+
+        max-width: 600px;
+
+        margin: 40px auto;
+    }
+
+    .form-card h2 {
+        margin-top: 0;
+
+        margin-bottom: 25px;
+    }
+
+    .form-group {
+        margin-bottom: 18px;
+    }
+
+    .form-group label {
+        display: block;
+
+        margin-bottom: 7px;
+
+        font-weight: bold;
+
+        font-size: 14px;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+
+        width: 100%;
+
+        padding: 12px;
+
+        border: 1px solid #ddd;
+
+        border-radius: 8px;
+
+        font-family: Arial, sans-serif;
+
+        font-size: 14px;
+    }
+
+    textarea {
+        resize: vertical;
+    }
+
+
+    /* PROFILE */
+
+    .profile-card {
+        background: white;
+
+        max-width: 600px;
+
+        margin: 40px auto;
+
+        padding: 35px;
+
+        border-radius: 12px;
+
+        text-align: center;
+    }
+
+    .avatar {
+        width: 80px;
+        height: 80px;
+
+        margin: 0 auto 15px;
+
+        border-radius: 50%;
+
+        background: #6366f1;
+
+        color: white;
+
+        display: flex;
+
+        justify-content: center;
+
+        align-items: center;
+font-size: 30px;
+
+        font-weight: bold;
+    }
+
+    .profile-card h2 {
+        margin-bottom: 5px;
+    }
+
+    .email {
+        color: #777;
+
+        margin-bottom: 25px;
+    }
+
+    .profile-info {
+        text-align: left;
+
+        border-top: 1px solid #eee;
+    }
+
+    .profile-row {
+        display: flex;
+
+        justify-content: space-between;
+
+        padding: 15px 0;
+
+        border-bottom: 1px solid #eee;
+    }
+
+
+    /* LOGIN */
+
+    .login-card {
+        background: white;
+
+        width: 400px;
+
+        max-width: 90%;
+
+        margin: 100px auto;
+
+        padding: 35px;
+
+        border-radius: 12px;
+    }
+
+    .login-card h1 {
+        text-align: center;
+
+        margin-bottom: 25px;
+    }
+
+    .login-card input {
+        width: 100%;
+
+        padding: 12px;
+
+        margin: 7px 0 15px;
+
+        border: 1px solid #ddd;
+
+        border-radius: 8px;
+    }
+
+    .login-card button {
+        width: 100%;
+    }
+
+    .register-text {
+        text-align: center;
+
+        margin-top: 20px;
+
+        color: #777;
+    }
+
+    .register-text a {
+        color: #6366f1;
+    }
+
+</style>
+
+<!-- HEADER -->
+
+<div class="header">
+
+    <div class="logo">
+        ✓ My Tasks
+    </div>
+
+    <a href="/user/" class="user-button">
+        Профиль
+    </a>
+
+</div>
+
+
+<!-- TITLE -->
+
+<div class="title-section">
+
+    <div>
+
+        <h1>
+            Мои задачи
+        </h1>
+
+        <p>
+            Планируйте свои дела и не забывайте о дедлайнах
+        </p>
+
+    </div>
+
+    <button class="button">
+        + Новая задача
+    </button>
+
+</div>
+
+
+<!-- SEARCH -->
+
+<div class="search-box">
+
+    <input
+        type="text"
+        placeholder="Поиск задач..."
+    >
+
+</div>
+
+
+<!-- TASK 1 -->
+
+<div class="task">
+
+    <div>
+
+        <h3 class="task-title">
+            Подготовить презентацию
+        </h3>
+
+        <p class="task-description">
+            Сделать презентацию для проекта
+        </p>
+
+        <div class="task-info">
+
+            <span class="priority high">
+                ● Высокий
+            </span>
+
+            <span>
+                Дедлайн: 20.05.2026
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div class="actions">
+
+        <a href="#" class="edit">
+            Изменить
+        </a>
+
+        <a href="#" class="delete">
+            Удалить
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- TASK 2 -->
+
+<div class="task">
+
+    <div>
+
+        <h3 class="task-title">
+            Купить продукты
+        </h3>
+
+        <p class="task-description">
+            Купить продукты домой
+        </p>
+
+        <div class="task-info">
+
+            <span class="priority medium">
+                ● Средний
+            </span>
+
+            <span>
+                Дедлайн: 21.05.2026
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div class="actions">
+
+        <a href="#" class="edit">
+            Изменить
+        </a>
+
+        <a href="#" class="delete">
+            Удалить
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- TASK 3 -->
+
+<div class="task">
+
+    <div>
+
+        <h3 class="task-title">
+            Закончить проект
+        </h3>
+
+        <p class="task-description">
+            Завершить backend проекта
+        </p>
+
+        <div class="task-info">
+
+            <span class="priority low">
+                ● Низкий
+            </span>
+
+            <span>
+                Дедлайн: 25.05.2026
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div class="actions">
+
+        <a href="#" class="edit">
+            Изменить
+        </a>
+
+        <a href="#" class="delete">
+            Удалить
+        </a>
+
+    </div>
+
+</div>
+

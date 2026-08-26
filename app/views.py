@@ -3,7 +3,18 @@ from rest_framework import generics, status
 from rest_framework.permissions import AllowAny, IsAuthenticated
 
 from .models import Task
-from .serializers import TaskSerializer, RegisterTaskSerializer
+from .serializers import TaskSerializer, RegisterTaskSerializer, UserSerializer
+
+
+
+
+
+class ProfileView(generics.RetrieveAPIView):
+    serializer_class = UserSerializer
+    permission_classes  = [IsAuthenticated]
+
+    def get_object(self):
+        return self.request.user
 
 
 class RegisterView(generics.CreateAPIView):
@@ -40,3 +51,7 @@ class TaskDetailView(generics.RetrieveUpdateDestroyAPIView):
     def get_queryset(self):
         return Task.objects.filter(owner=self.request.user)
 
+from django.shortcuts import render
+
+def todo_page(request):
+    return render(request, 'todo.html')

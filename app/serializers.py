@@ -3,6 +3,12 @@ from rest_framework import serializers
 from app.models import Task
 from django.contrib.auth.models  import User
 
+class UserSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = User
+        fields = ['id', 'email', 'username']
+        read_only_fields = ['id']
+
 
 class TaskSerializer(serializers.ModelSerializer):
     class Meta:
@@ -24,6 +30,7 @@ class RegisterTaskSerializer(serializers.ModelSerializer):
         user = User.objects.create_user(
             user = validated_data['username'],
             email =validated_data['email'],
-            password = validated_data['password'])
+            password = validated_data['password']
+        )
 
         return user
